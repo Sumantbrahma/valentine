@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #ffc1dc);
+    }
+
+    .box {
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .cute {
+      font-size: 70px;
+      margin: 10px 0 20px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 15px 40px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #28a745;
+      color: white;
+    }
+
+    #noBtn {
+      background: #dc3545;
+      color: white;
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1>Will you be my Valentine? 💕</h1>
+    <div class="cute">🐻</div>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // When hover on "No" it becomes "Pookie please..."
+    noBtn.addEventListener("mouseenter", () => {
+      noBtn.innerText = "Pookie please... 🥺";
+
+      // random move
+      const x = Math.floor(Math.random() * 200) - 100;
+      const y = Math.floor(Math.random() * 200) - 100;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // When mouse leaves, it goes back
+    noBtn.addEventListener("mouseleave", () => {
+      noBtn.innerText = "No";
+      noBtn.style.transform = "translate(0px, 0px)";
+    });
+
+    // Yes button click message
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          flex-direction:column;
+          font-family:Arial;
+          background:linear-gradient(135deg,#ffd6e8,#ffc1dc);
+          text-align:center;
+        ">
+          <h1 style="color:#d63384;font-size:40px;">YAYYYYY 💖💖💖</h1>
+          <p style="font-size:22px;">Now you're officially my Valentine 😭💘</p>
+          <div style="font-size:80px;">🐻🌹</div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
